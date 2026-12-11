@@ -1,0 +1,43 @@
+# Builds the thermostat and runs its tests on every push to main and every pull request.
+# `dotnet test` runs every test in the solution, including scenarios from .feature files
+# once they are bound to a test project.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore Acme.Thermostat.sln
+
+      - name: Build
+        run: dotnet build Acme.Thermostat.sln --no-restore -c Release
+
+      - name: Test
+        run: dotnet test Acme.Thermostat.sln --no-build -c Release --logger "trx;LogFileName=results.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/*.trx
