@@ -20,7 +20,7 @@ All tests pass and none are skipped.
 
 | Path | What |
 | --- | --- |
-| `src/Acme.Thermostat/Thermostat.cs` | Target temperature and heating demand with a 0.5 °C hysteresis band |
+| `src/Acme.Thermostat/Thermostat.cs` | Target temperature and heating demand with a 0.5 °C hysteresis band; Boost raises the target by 2 °C for 30 minutes, until a target is set |
 | `src/Acme.Thermostat/HeatingSchedule.cs` | Weekly comfort, away and night periods |
 | `src/Acme.Thermostat/UsageStatistics.cs` | Heating hours per day for the energy screen |
 | `tests/Acme.Thermostat.Tests/*Tests.cs` | xUnit unit tests |
