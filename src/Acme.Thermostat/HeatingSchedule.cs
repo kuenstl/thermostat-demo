@@ -2,7 +2,7 @@ namespace Acme.Thermostat;
 
 /// <summary>
 /// The weekly heating schedule: which target applies at a given day and hour.
-/// Grown over several releases and never cleaned up (refactoring ticket ACME-105).
+/// Grown over several releases and never cleaned up.
 /// It has no tests yet.
 /// </summary>
 public sealed class HeatingSchedule
