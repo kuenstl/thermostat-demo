@@ -11,12 +11,6 @@ public sealed class UsageStatisticsSteps
 
     private readonly UsageStatistics _statistics = new();
 
-    [Given("^no heating hours are recorded$")]
-    public void GivenNoHeatingHoursAreRecorded()
-    {
-        // A new thermostat: nothing to record.
-    }
-
     [Given(@"^the heating ran these hours per day: (.+)$")]
     public void GivenTheHeatingRanTheseHoursPerDay(string hours)
     {

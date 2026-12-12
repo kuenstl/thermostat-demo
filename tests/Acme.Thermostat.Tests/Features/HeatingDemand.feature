@@ -1,6 +1,5 @@
-# Baseline behaviour: no open ticket. The thermostat heats below its band,
-# holds inside it and switches off above it (hysteresis of 0.5 °C).
-@baseline
+# The thermostat heats below its band, holds inside it and switches off above it
+# (hysteresis of 0.5 °C).
 Feature: Heating demand
   As a home owner
   I want the thermostat to ask the boiler for heat only when the room is too cold
